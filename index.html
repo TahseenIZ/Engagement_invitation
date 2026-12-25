@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+
+<!-- WhatsApp & Social Media Rich Preview Meta Tags -->
+<meta property='og:title' content='✨ Tahseen & Pervez Engagement Invitation ✨'>
+<meta property='og:description' content='With hearts full of joy, we cordially invite you to celebrate the Engagement Ceremony of our beloved daughter on Saturday, 02 Jan 2027.'>
+<meta property='og:image' content='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=600'>
+<meta property='og:image:type' content='image/jpeg'>
+<meta property='og:image:width' content='600'>
+<meta property='og:image:height' content='315'>
+<meta property='og:type' content='website'>
+
+<title>Tahseen & Pervez | Celestial Engagement Invitation</title>
+<link href='https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap' rel='stylesheet'>
+<style>
+body {
+  margin: 0;
+  padding: 20px 0;
+  min-height: 100vh;
+  background: #050d1a;
+  font-family: Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Phone Mockup Frame Container */
+.phone-frame {
+  position: relative;
+  width: 360px;
+  height: 680px;
+  border: 12px solid #1a2333;
+  border-radius: 42px;
+  background: #030a16;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(144, 205, 244, 0.15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Interactive Slide Screens Container */
+.phone-screen {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Simulated Notch */
+.notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 18px;
+  background: #1a2333;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  z-index: 10;
+}
+
+/* Stars Background */
+.stars {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, #091a2e 0%, #030a16 100%);
+  z-index: 1;
+  overflow: hidden;
+}
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Glowing Crescent Moon */
+.moon {
+  position: absolute;
+  top: 40px;right: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  box-shadow: 12px 12px 0 0 #e2f1ff;
+  opacity: 0.15;
+  z-index: 2;
+  filter: drop-shadow(0 0 15px rgba(226, 241, 255, 0.6));
+}
+
+/* Individual Pages/Slides */
+.slide-page {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px 100px 24px;
+  text-align: center;
+  color: #e2f1ff;
+  transform: translateY(20px);
+}
+.slide-page.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Typography & Styling */
+.bismillah-arabic {
+  font-size: 24px;
+  color: #90cdf4;
+  margin-bottom: 10px;
+  font-family: 'Times New Roman', serif;
+  text-shadow: 0 0 12px rgba(144,205,244,0.5);
+}
+.bismillah {
+  font-size: 14px;
+  color: #cbd5e0;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+  font-style: italic;
+  line-height: 1.4;
+}
+.intro-subtitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #a0aec0;
+  margin-bottom: 10px;
+}
+.parents-names {
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  text-shadow: 0 0 8px rgba(144, 205, 244, 0.3);
+}
+.invitation-quote {
+  font-size: 13px;
+  color: #cbd5e0;
+  line-height: 1.6;
+  font-style: italic;
+  max-width: 280px;
+  margin-top: 15px;
+}
+
+.couple-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #90cdf4;
+  margin-bottom: 20px;
+}
+.groom-bride {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin: 2px 0;
+  text-shadow: 0 0 10px rgba(144, 205, 244, 0.5);
+}
+.ampersand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
+  color: #90cdf4;
+  margin: 2px 0;
+  font-style: italic;
+}
+.ceremony-title {
+  font-size: 20px;
+  color: #90cdf4;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+.date-badge {
+  border: 1px solid #90cdf4;
+  padding: 8px 16px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 15px 0;
+  background: rgba(144, 205, 244, 0.05);
+}
+.address-box {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #cbd5e0;
+  margin-top: 15px;
+  max-width: 260px;
+}
+.map-link {
+  color: #90cdf4;
+  text-decoration: none;
+  border-bottom: 1px dotted #90cdf4;
+  font-weight: bold;
+  display: block;
+  margin-top: 6px;
+  transition: 0.3s;
+}
+.map-link:hover {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+  text-shadow: 0 0 8px rgba(144, 205, 244, 0.6);
+}
+
+/* Custom Navigation Controls (Upgraded Buttons) */
+.navigation-bar {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 10;
+}
+.nav-btn {
+  background: linear-gradient(135deg, rgba(15, 36, 62, 0.95), rgba(7, 20, 38, 0.95));
+  border: 1px solid rgba(144, 205, 244, 0.5);
+  color: #90cdf4;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.nav-btn:hover {
+  background: #90cdf4;
+  color: #030a16;
+  border-color: #90cdf4;
+  box-shadow: 0 0 15px rgba(144, 205, 244, 0.6);
+  transform: scale(1.08);
+}
+.nav-btn svg {
+  fill: currentColor;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+.nav-btn.prev:hover svg {
+  transform: translateX(-2px);
+}
+.nav-btn.next:hover svg {
+  transform: translateX(2px);
+}
+.dots {
+  display: flex;
+  gap: 8px;
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(226, 241, 255, 0.3);
+  transition: 0.3s;
+}
+.dot.active {
+  background: #90cdf4;
+  transform: scale(1.3);
+  box-shadow: 0 0 8px #90cdf4;
+}
+</style>
+</head>
+<body>
+
+<div class='phone-frame' id='phoneContainer'>
+  <div class='notch'></div>
+
+  <div class='phone-screen'>
+    <div class='stars' id='starField'></div>
+    <div class='moon'></div>
+
+    <!-- Page 1: Bismillah Intro with custom Engaged title -->
+    <div class='slide-page active' id='page0'>
+      <div class='bismillah-arabic'>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <div class='bismillah'>In the name of Allah,<br>the most Gracious, most Merciful</div>
+      <div class='intro-subtitle'>The Invitation</div>
+      <div class='parents-names' style='font-size: 16px; color: #90cdf4; text-transform: uppercase; margin-bottom: 5px; font-weight: normal; letter-spacing: 2px;'>WE Are Getting Engaged</div>
+      <div class='parents-names' style='font-size: 20px; color: #ffffff; text-transform: uppercase; font-weight: bold; letter-spacing: 1px;'>TAHSEEN &amp; PERVEZ</div>
+      <div class='invitation-quote' style='margin-top: 10px; font-size: 11px;'>
+        <span style='color: #90cdf4; display: block; font-style: normal; margin-bottom: 5px; font-size: 12px;'>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</span>
+        "And among His signs is that He created for you in pairs, that you may dwell in tranquility with them, and He has put love and mercy between your hearts."
+        <br>— Surah Ar-Rum [30:21]
+      </div>
+    </div>
+
+    <!-- Page 2: Parents Announcement -->
+    <div class='slide-page' id='page1'>
+      <div class='intro-subtitle'>With Blessings From</div>
+      <div class='parents-names'>Mr. & Mrs. IQBAL AHMED ZERDI<br>&amp; SHAISTA BANU ZERDI</div>
+      <div class='invitation-quote'>With Heart Full Of JOY, We Cordially Invite You To Celebrate The Engagement Ceremoney Of Our Beloved Daughter.</div>
+    </div>
+
+    <!-- Page 3: The Groom & Bride with modified parent descriptions -->
+    <div class='slide-page' id='page2'>
+      <div class='couple-title'>Engagement of</div>
+      <div class='groom-bride' style='color: #90cdf4; margin-bottom: 2px;'>Tahseen</div>
+      <div style='font-size: 11px; color: #cbd5e0; margin-bottom: 12px; font-style: italic; letter-spacing: 0.5px;'>Daughter of Iqbal Ahmed Z &amp; Shaista Bnau Z</div>
+      <div class='ampersand'>&amp;</div>
+      <div class='groom-bride' style='margin-bottom: 2px;'>Pervez</div>
+      <div style='font-size: 11px; color: #cbd5e0; margin-bottom: 15px; font-style: italic; letter-spacing: 0.5px;'>Son of Mohammmed Hussain B &amp; Rizwana Banu B</div>
+      <div class='invitation-quote' style='font-size: 11px; margin-top: 5px;'>Please join us as we start our beautiful journey of togetherness!</div>
+    </div>
+
+    <!-- Page 4: Event Details & Location -->
+    <div class='slide-page' id='page3'>
+      <div class='ceremony-title'>Ceremony Details</div>
+      <div class='date-badge'>Saturday, 02 Jan 2027</div>
+      <div style='font-size: 13px; color: #90cdf4; letter-spacing: 1px; font-weight: bold;'>1:00 PM ONWARDS</div>
+      <div class='address-box'>
+        <strong>VENUE:</strong><br>
+        <a href='https://www.google.com/maps/search/?api=1&query=Gulshan+Hall,+Shri+nagar,+National+Highway+67,+Hubli+-+Karwar+Rd,+Heggeri+Colony,+Old+Hubli,+Hubballi,+Karnataka+580024' target='_blank' class='map-link'>
+          Gulshan Hall, Shri nagar, National Highway 67, Hubli - Karwar Rd, Heggeri Colony, Old Hubli, Hubballi, Karnataka 580024 📍
+        </a>
+      </div>
+    </div>
+
+    <!-- Page 5: RSVP -->
+    <div class='slide-page' id='page4'>
+      <div class='ceremony-title'>RSVP</div>
+      <div class='parents-names' style='font-size: 14px;'>We look forward to your presence & blessings!</div>
+      <div class='invitation-quote' style='font-size: 12px; margin-top: 10px;'>
+        With Best Compliments From Friends &amp; Family.
+      </div>
+    </div>
+
+    <!-- Invisible Background HTML5 Audio Engine Playing 'Tum Se Hi' -->
+    <audio id='bgMusic' autoplay loop style='display:none;' preload='auto'>
+      <source src='https://pub-c5e31b5cdafb419a86a69d1874127a7f.r2.dev/Tum%20Se%20Hi%20-%20Jab%20We%20Met.mp3' type='audio/mpeg'>
+    </audio>
+
+    <!-- Navigation Controls -->
+    <div class='navigation-bar'>
+      <button class='nav-btn prev' onclick='changePage(-1)' aria-label='Previous Slide'>
+        <svg viewBox='0 0 24 24'><path d='M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'/></svg>
+      </button>
+      <div class='dots' id='dotContainer'>
+        <div class='dot active'></div>
+        <div class='dot'></div>
+        <div class='dot'></div>
+        <div class='dot'></div>
+        <div class='dot'></div>
+      </div>
+      <button class='nav-btn next' onclick='changePage(1)' aria-label='Next Slide'>
+        <svg viewBox='0 0 24 24'><path d='M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Populate Twinkling Stars Background
+const starField = document.getElementById('starField');
+for (let i = 0; i < 40; i++) {
+  let star = document.createElement('div');
+  star.className = 'star';
+  star.style.width = Math.random() * 2 + 1 + 'px';
+  star.style.height = star.style.width;
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  starField.appendChild(star);
+}
+
+// Slide Navigation Logic
+let currentPage = 0;
+const totalPages = 5;
+
+// Background Music Controller
+const bgMusic = document.getElementById('bgMusic');
+
+function attemptPlay() {
+  if (bgMusic && bgMusic.paused) {
+    bgMusic.play().then(() => {
+      // Successfully playing, remove global audio activation events
+      removeGlobalTriggers();
+    }).catch(err => {
+      console.log('Autoplay blocked by browser policy. Awaiting touch or gesture...', err);
+    });
+  }
+}
+
+function changePage(direction) {
+  currentPage = (currentPage + direction + totalPages) % totalPages;
+  for (let i = 0; i < totalPages; i++) {
+    document.getElementById('page' + i).classList.remove('active');
+  }
+  document.getElementById('page' + currentPage).classList.add('active');
+
+  // Update indicator dots
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((dot, index) => {
+    if (index === currentPage) {
+      dot.classList.add('active');
+    }
+    else {
+      dot.classList.remove('active');
+    }
+  });
+
+  // Try playing the music on interaction
+  attemptPlay();
+}
+
+// Global trigger removal once playing starts
+function removeGlobalTriggers() {
+  window.removeEventListener('click', attemptPlay);
+  window.removeEventListener('touchstart', attemptPlay);
+  window.removeEventListener('touchend', attemptPlay);
+  window.removeEventListener('scroll', attemptPlay);
+  window.removeEventListener('touchmove', attemptPlay);
+}
+
+// Invisible Global Listeners across the ENTIRE browser window
+window.addEventListener('click', attemptPlay);
+window.addEventListener('touchstart', attemptPlay);
+window.addEventListener('touchend', attemptPlay);
+window.addEventListener('scroll', attemptPlay);
+window.addEventListener('touchmove', attemptPlay);
+
+// Initial trigger attempt on load
+window.addEventListener('load', attemptPlay);
+</script>
+
+</body>
+</html>
