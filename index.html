@@ -104,11 +104,11 @@ body {
   height: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  display: flex;
+  display: flex; 
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 40px 24px;
+  padding: 20px 24px;
   text-align: center;
   color: #e2f1ff;
 }
@@ -242,15 +242,14 @@ body {
   color: #ffffff;
 }
 
-/* Scroll down indicator */
+/* Scroll indicator positioned immediately below the info box */
 .scroll-indicator {
-  position: absolute;
-  bottom: 15px;
-  font-size: 9px;
+  margin-top: 15px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 2px;
   font-weight: bold;
-  opacity: 0.7;
+  opacity: 0.8;
   animation: bounce 2s infinite;
   color: #90cdf4;
   z-index: 5;
@@ -372,6 +371,7 @@ body {
           <div style='font-size: 9px; margin-top: 4px; font-style: italic; color: #cbd5e0;'>With Best Compliments From ZERDI's Family</div>
         </div>
       </div>
+      <div class='scroll-indicator'>↑ Scroll Up to End</div>
     </div>
   </div>
 </div>
@@ -400,7 +400,7 @@ document.addEventListener('click', function() {
     iframe.src = 'https://open.spotify.com/embed/album/4OYdTHNgjhXzgVjbqsb0tO?utm_source=generator&autoplay=1';
   }
 }, { once: true });
-<\/script>
+</script>
 
 </body>
 </html>
