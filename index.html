@@ -31,10 +31,9 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
-/* Desktop Mockup Container - Automatically full-screen on mobile */
 .phone-frame {
   position: relative;
   width: 360px;
@@ -46,9 +45,9 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  margin: 20px auto;
 }
 
-/* Twinkling Stars & Moon Background Layer */
 .stars {
   position: absolute;
   inset: 0;
@@ -82,7 +81,6 @@ body {
   pointer-events: none;
 }
 
-/* Full-Screen Vertical Scroll Snap container */
 .scroll-container {
   position: relative;
   width: 100%;
@@ -97,14 +95,13 @@ body {
   display: none;
 }
 
-/* Individual Section Pages */
 .slide-page {
   position: relative;
   width: 100%;
   height: 100%;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  display: flex; 
+  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -113,7 +110,6 @@ body {
   color: #e2f1ff;
 }
 
-/* Glassmorphic Cards using  Celestial styling */
 .glass-card {
   background: rgba(9, 26, 46, 0.65);
   backdrop-filter: blur(12px);
@@ -129,7 +125,6 @@ body {
   align-items: center;
 }
 
-/* Typography & Design Vibe */
 .bismillah-arabic {
   font-size: 20px;
   color: #90cdf4;
@@ -242,7 +237,6 @@ body {
   color: #ffffff;
 }
 
-/* Scroll indicator positioned immediately below the info box */
 .scroll-indicator {
   margin-top: 15px;
   font-size: 10px;
@@ -261,7 +255,6 @@ body {
   60% { transform: translateY(-3px); }
 }
 
-/* player */
 .invisible-spotify {
   position: absolute;
   width: 1px;
@@ -271,27 +264,19 @@ body {
   pointer-events: none;
 }
 
-/* MOBILE FULL-SCREEN CONFIGURATION */
 @media (max-width: 450px) {
-  body {
-    padding: 0;
-  }
   .phone-frame {
-    width: 100vw;
-    height: 100vh;
-    border: none;
-    border-radius: 0;
+    transform: scale(0.95);
+    margin: 10px auto;
   }
 }
 </style>
 </head>
 <body>
 
-<!-- Invisible Spotify Player embedded as requested to play the specified song link -->
-<iframe class='invisible-spotify' id='spotifyFrame' src='https://open.spotify.com/track/7eQl3Yqv35ioqUfveKHitE?si=oiC0_0nJS5GZ7AFxfAeJ-A?utm_source=generator&autoplay=1' allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' loading='lazy'></iframe>
+<iframe class='invisible-spotify' id='spotifyFrame' src='https://open.spotify.com/embed/track/7eQl3Yqv35ioqUfveKHitE?utm_source=generator&autoplay=1' allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' loading='lazy'></iframe>
 
 <div class='phone-frame'>
-  <!-- Deep-space background and Moon inside the phone mockup -->
   <div class='stars' id='starField'></div>
   <div class='moon'></div>
 
@@ -311,10 +296,10 @@ body {
           <br><strong style='font-size: 9px; opacity: 0.8;'>— Surah Ar-Rum [30:21]</strong>
         </div>
       </div>
-      <div class='scroll-indicator'>↓ Swipe Up </div>
+      <div class='scroll-indicator'>↓ Swipe Up to Open</div>
     </div>
 
-    <!-- Page 1: Blessings & Announcement (2nd Page) -->
+    <!-- Page 1: Blessings -->
     <div class='slide-page' id='page1'>
       <div class='glass-card'>
         <div class='intro-subtitle'>With Blessings From</div>
@@ -327,10 +312,10 @@ body {
           "With hearts full of joy and gratitude, we cordially invite you to celebrate the Engagement Ceremony of our beloved Daughter &amp; Son."
         </div>
       </div>
-      <div class='scroll-indicator'>↓ Scroll Up</div>
+      <div class='scroll-indicator'>↓ Scroll Down</div>
     </div>
 
-    <!-- Page 2: Bride & Groom Families (3rd Page) -->
+    <!-- Page 2: Names -->
     <div class='slide-page' id='page2'>
       <div class='glass-card'>
         <div class='intro-subtitle'>Engagement of</div>
@@ -347,10 +332,10 @@ body {
           Please join us as we start our beautiful journey of togetherness!
         </div>
       </div>
-      <div class='scroll-indicator'>↓ Details Next For Venu</div>
+      <div class='scroll-indicator'>↓ Details Next</div>
     </div>
 
-    <!-- Page 3: Venue, Maps & RSVP -->
+    <!-- Page 3: Venue -->
     <div class='slide-page' id='page3'>
       <div class='glass-card'>
         <div class='ceremony-title'>Ceremony Details</div>
@@ -371,13 +356,12 @@ body {
           <div style='font-size: 9px; margin-top: 4px; font-style: italic; color: #cbd5e0;'>With Best Compliments From ZERDI's Family</div>
         </div>
       </div>
-      <div class='scroll-indicator'>↑ Thank you</div>
+      <div class='scroll-indicator'>↑ Scroll Up to End</div>
     </div>
   </div>
 </div>
 
 <script>
-// Populate Twinkling Stars Background dynamically
 const starField = document.getElementById('starField');
 if (starField) {
   for (let i = 0; i < 45; i++) {
@@ -392,12 +376,10 @@ if (starField) {
   }
 }
 
-// Touch or click anywhere to force browser audio contextual validation for Spotify autoplay iframe
 document.addEventListener('click', function() {
   const iframe = document.getElementById('spotifyFrame');
   if (iframe) {
-    // Re-trigger iframe source with autoplay enabled once screen is interacted with
-    iframe.src = 'https://open.spotify.com/embed/album/4OYdTHNgjhXzgVjbqsb0tO?utm_source=generator&autoplay=1';
+    iframe.src = 'https://open.spotify.com/embed/track/7eQl3Yqv35ioqUfveKHitE?utm_source=generator&autoplay=1';
   }
 }, { once: true });
 </script>
