@@ -241,6 +241,36 @@ body {
   color: #ffffff;
 }
 
+/* Small front-page music prompt: a visual cue to tap and start the recording */
+.music-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 11px;
+  padding: 7px 12px;
+  border: 1px solid rgba(144, 205, 244, 0.42);
+  border-radius: 24px;
+  background: rgba(9, 26, 46, 0.72);
+  color: #d9efff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 0 14px rgba(144, 205, 244, 0.12);
+  animation: musicHintGlow 2.2s ease-in-out infinite;
+}
+.music-hint-icon {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1;
+  color: #90cdf4;
+}
+@keyframes musicHintGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(144, 205, 244, 0.10); }
+  50% { box-shadow: 0 0 17px rgba(144, 205, 244, 0.32); }
+}
+
 /* Scroll indicator positioned immediately below the info box */
 .scroll-indicator {
   margin-top: 15px;
@@ -301,6 +331,10 @@ body {
           "And among His signs is that He created for you in pairs, that you may dwell in tranquility..."
           <br><strong style='font-size: 9px; opacity: 0.8;'>— Surah Ar-Rum [30:21]</strong>
         </div>
+      </div>
+      <div class='music-hint' aria-label='Tap anywhere to start the invitation music'>
+        <span class='music-hint-icon' aria-hidden='true'>♫</span>
+        <span>Tap anywhere to play music</span>
       </div>
       <div class='scroll-indicator'>↓ Swipe Up </div>
     </div>
