@@ -52,10 +52,49 @@ body {
 .stars {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, #091a2e 0%, #030a16 100%);
+  background: radial-gradient(circle at 50% 45%, #0b2037 0%, #030a16 100%);
+  background-size: 150% 150%;
+  animation: skyDrift 24s ease-in-out infinite alternate;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+}
+@keyframes skyDrift {
+  from { background-position: 15% 35%; }
+  to { background-position: 85% 65%; }
+}
+.ambient-particle {
+  position: absolute;
+  width: var(--size, 4px);
+  height: var(--size, 4px);
+  left: var(--x);
+  top: 110%;
+  border-radius: 50%;
+  background: rgba(190, 226, 249, .8);
+  box-shadow: 0 0 8px rgba(144, 205, 244, .55);
+  opacity: 0;
+  animation: particleRise var(--duration, 15s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes particleRise {
+  0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; }
+  12% { opacity: var(--opacity, .55); }
+  82% { opacity: var(--opacity, .55); }
+  100% { transform: translate3d(var(--drift, 22px), -125vh, 0) scale(1.25); opacity: 0; }
+}
+.light-sweep {
+  position: absolute;
+  inset: -40% auto -40% -65%;
+  width: 35%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(210, 238, 255, .055), transparent);
+  pointer-events: none;
+  animation: lightSweep 13s ease-in-out infinite;
+}
+@keyframes lightSweep {
+  0%, 55% { left: -65%; opacity: 0; }
+  62% { opacity: 1; }
+  82%, 100% { left: 135%; opacity: 0; }
 }
 .star {
   position: absolute;
@@ -114,6 +153,26 @@ body {
   padding: 20px 24px;
   text-align: center;
   color: #e2f1ff;
+}
+.slide-page > .glass-card {
+  opacity: 0;
+  transform: translateY(24px) scale(.975);
+  filter: blur(3px);
+  transition: opacity .85s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .85s ease;
+}
+.slide-page.is-visible > .glass-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+.slide-page .scroll-indicator {
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity .8s ease .25s, transform .8s ease .25s;
+}
+.slide-page.is-visible .scroll-indicator {
+  opacity: .8;
+  transform: translateY(0);
 }
 
 /* Glassmorphic Cards using Celestial styling */
@@ -313,7 +372,13 @@ body {
   color: #eaf6ff;
   background:
     radial-gradient(ellipse at 50% 42%, rgba(42, 91, 132, .42) 0%, rgba(7, 22, 41, .96) 52%, #020814 100%);
+  background-size: 160% 160%;
+  animation: introGlow 20s ease-in-out infinite alternate;
   transition: opacity .85s ease, visibility .85s ease;
+}
+@keyframes introGlow {
+  from { background-position: 10% 35%; }
+  to { background-position: 90% 65%; }
 }
 .envelope-intro::before,
 .envelope-intro::after {
@@ -332,6 +397,7 @@ body {
   inset: 0;
   pointer-events: none;
   opacity: .55;
+  animation: introStarFloat 22s ease-in-out infinite alternate;
   background-image:
     radial-gradient(1px 1px at 12% 18%, #fff 99%, transparent),
     radial-gradient(1.5px 1.5px at 82% 22%, #c8eaff 99%, transparent),
@@ -339,6 +405,10 @@ body {
     radial-gradient(1px 1px at 88% 78%, #fff 99%, transparent),
     radial-gradient(1px 1px at 68% 12%, #c8eaff 99%, transparent),
     radial-gradient(1px 1px at 38% 86%, #fff 99%, transparent);
+}
+@keyframes introStarFloat {
+  from { transform: translate3d(-5px, 4px, 0); opacity: .35; }
+  to { transform: translate3d(6px, -7px, 0); opacity: .75; }
 }
 .envelope-kicker {
   position: relative;
@@ -366,6 +436,11 @@ body {
   background: rgba(112, 190, 239, .20);
   filter: blur(28px);
   transition: opacity .7s ease, transform .7s ease;
+  animation: envelopeGlow 3.6s ease-in-out infinite alternate;
+}
+@keyframes envelopeGlow {
+  from { opacity: .55; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1.12); }
 }
 .royal-envelope {
   position: relative;
@@ -379,6 +454,15 @@ body {
   cursor: pointer;
   transform-style: preserve-3d;
   -webkit-tap-highlight-color: transparent;
+  animation: envelopeFloat 4s ease-in-out infinite;
+  transition: transform .95s cubic-bezier(.2,.75,.2,1), box-shadow .5s ease;
+}
+@keyframes envelopeFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+.royal-envelope:not(:disabled):hover {
+  box-shadow: 0 23px 48px rgba(0,0,0,.58), inset 0 0 28px rgba(168,216,247,.17), 0 0 34px rgba(111,188,239,.25);
 }
 .royal-envelope::before {
   content: '';
@@ -508,6 +592,14 @@ body {
   50% { opacity: 1; transform: translateY(-3px); }
 }
 /* Envelope opens on the same tap that starts the audio. */
+.envelope-intro.opening .royal-envelope {
+  animation: envelopeOpenLift .9s ease forwards;
+}
+@keyframes envelopeOpenLift {
+  0% { transform: scale(1); }
+  55% { transform: scale(1.055); }
+  100% { transform: scale(1.02); }
+}
 .envelope-intro.opening .envelope-flap {
   transform: rotateX(180deg);
   z-index: 1;
@@ -520,8 +612,22 @@ body {
   transform: translate(-50%, -50%) scale(.55);
 }
 .envelope-intro.opening .envelope-glow {
-  opacity: .65;
-  transform: scale(1.3);
+  opacity: .9;
+  transform: scale(1.55);
+}
+.envelope-intro.opening .envelope-stage::after {
+  content: '✦';
+  position: absolute;
+  z-index: 8;
+  color: #d8efff;
+  font-size: 24px;
+  text-shadow: 0 0 16px rgba(144,205,244,.9);
+  animation: sealSpark 1s ease-out forwards;
+}
+@keyframes sealSpark {
+  from { opacity: 0; transform: scale(.3) rotate(-35deg); }
+  45% { opacity: 1; }
+  to { opacity: 0; transform: scale(2.2) rotate(45deg); }
 }
 .envelope-intro.dismissed {
   opacity: 0;
@@ -536,6 +642,16 @@ body {
 .royal-envelope:focus-visible {
   outline: 2px solid #d8efff;
   outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+  .slide-page > .glass-card { opacity: 1; transform: none; filter: none; }
 }
 
 /* MOBILE FULL-SCREEN CONFIGURATION */
@@ -561,7 +677,7 @@ body {
 
 <div class='phone-frame'>
   <!-- Deep-space background and Moon inside the phone mockup -->
-  <div class='stars' id='starField'></div>
+  <div class='stars' id='starField'><div class='light-sweep'></div></div>
   <div class='moon'></div>
 
   <!-- First-screen royal envelope. The same tap opens the invitation and starts its music. -->
@@ -669,19 +785,45 @@ body {
 </div>
 
 <script>
-// Populate Twinkling Stars Background dynamically
+// Soft celestial motion in the original navy and ice-blue colour palette.
 const starField = document.getElementById('starField');
 if (starField) {
-  for (let i = 0; i < 45; i++) {
-    let star = document.createElement('div');
+  for (let i = 0; i < 48; i++) {
+    const star = document.createElement('div');
     star.className = 'star';
-    star.style.width = Math.random() * 2 + 1 + 'px';
+    star.style.width = (Math.random() * 2 + 1) + 'px';
     star.style.height = star.style.width;
     star.style.left = Math.random() * 100 + '%';
     star.style.top = Math.random() * 100 + '%';
-    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.animationDelay = Math.random() * 4 + 's';
+    star.style.animationDuration = (2.4 + Math.random() * 3.5) + 's';
     starField.appendChild(star);
   }
+
+  for (let i = 0; i < 13; i++) {
+    const particle = document.createElement('span');
+    particle.className = 'ambient-particle';
+    particle.style.setProperty('--size', (2 + Math.random() * 3) + 'px');
+    particle.style.setProperty('--x', Math.random() * 100 + '%');
+    particle.style.setProperty('--duration', (13 + Math.random() * 14) + 's');
+    particle.style.setProperty('--delay', (-Math.random() * 24) + 's');
+    particle.style.setProperty('--drift', (-35 + Math.random() * 70) + 'px');
+    particle.style.setProperty('--opacity', (.25 + Math.random() * .4).toFixed(2));
+    starField.appendChild(particle);
+  }
+}
+
+// Reveal each invitation card gently as its page enters view.
+const pages = document.querySelectorAll('.slide-page');
+if ('IntersectionObserver' in window) {
+  const pageObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('is-visible');
+    });
+  }, { root: document.getElementById('mainScroll'), threshold: 0.45 });
+  pages.forEach((page) => pageObserver.observe(page));
+} else {
+  pages.forEach((page) => page.classList.add('is-visible'));
 }
 
 const audio = document.getElementById('bgMusic');
