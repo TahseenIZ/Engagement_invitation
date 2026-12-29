@@ -17,8 +17,8 @@
 <link href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap' rel='stylesheet'>
 
 <style>
-* {
-  box-sizing: border-box;
+* { 
+  box-sizing: border-box; 
 }
 
 body {
@@ -72,8 +72,7 @@ body {
   position: absolute;
   top: 40px;
   right: 40px;
-  width: 45px;
-  height: 45px;
+  width: 45px;height: 45px;
   border-radius: 50%;
   box-shadow: 10px 10px 0 0 #e2f1ff;
   opacity: 0.25;
@@ -83,7 +82,7 @@ body {
 }
 
 /* Full-Screen Vertical Scroll Snap container */
-.scroll-container {
+.scroll-container { 
   position: relative;
   width: 100%;
   height: 100%;
@@ -127,37 +126,6 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-/* Interactive Music Toggle Button */
-.music-toggle-btn {
-  background: rgba(144, 205, 244, 0.15);
-  border: 1.5px solid rgba(144, 205, 244, 0.5);
-  color: #90cdf4;
-  font-family: 'Playfair Display', serif;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  padding: 10px 24px;
-  border-radius: 30px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin-top: 15px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 0 15px rgba(144, 205, 244, 0.2);
-}
-.music-toggle-btn:hover {
-  background: #90cdf4;
-  color: #030a16;
-  box-shadow: 0 0 20px rgba(144, 205, 244, 0.5);
-  transform: translateY(-2px);
-}
-.music-toggle-btn.playing {
-  background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  border-color: #ffffff;
 }
 
 /* Typography & Design Vibe */
@@ -292,18 +260,8 @@ body {
   60% { transform: translateY(-3px); }
 }
 
-/* Background player setup */
-.invisible-spotify {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0.01;
-  left: -9999px;
-  pointer-events: none;
-}
-
 /* MOBILE FULL-SCREEN CONFIGURATION */
-@media (max-width: 450px) {
+@media (max-width: 450px) { 
   body {
     padding: 0;
   }
@@ -318,8 +276,9 @@ body {
 </head>
 <body>
 
-<!-- Invisible Spotify Player acting as background music source -->
-<iframe class='invisible-spotify' id='musicPlayer' src='https://open.spotify.com/embed/track/7eQl3Yqv35ioqUfveKHitE' width='100%' height='80' frameBorder='0' allowfullscreen='' allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' loading='lazy'></iframe>
+<audio id='bgMusic' loop preload='auto'>
+  <source src='' type='audio/mp3'>
+</audio>
 
 <div class='phone-frame'>
   <!-- Deep-space background and Moon inside the phone mockup -->
@@ -336,11 +295,6 @@ body {
         <div style='font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; color: #cbd5e0;'>We Are Getting Engaged</div>
         <div class='couple-title-main'>Tahseen &amp; Pervez</div>
 
-        <!-- Visible Interactive Music Toggle Button -->
-        <button class='music-toggle-btn' id='musicBtn' onclick='togglePlay()'>
-          <span>🎵 Play Music</span>
-        </button>
-
         <div class='invitation-quote' style='font-size: 11px; margin-top: 15px;'>
           <span style='display: block; font-style: normal; margin-bottom: 6px; font-weight: bold; color: #90cdf4;'>وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا...</span>
           "And among His signs is that He created for you in pairs, that you may dwell in tranquility..."
@@ -350,7 +304,7 @@ body {
       <div class='scroll-indicator'>↓ Swipe Up </div>
     </div>
 
-    <!-- Page 1: Blessings & Announcement (2nd Page) -->
+    <!-- Page 1: Blessings & Announcement -->
     <div class='slide-page' id='page1'>
       <div class='glass-card'>
         <div class='intro-subtitle'>With Blessings From</div>
@@ -366,7 +320,7 @@ body {
       <div class='scroll-indicator'>↓ Scroll Up</div>
     </div>
 
-    <!-- Page 2: Bride & Groom Families (3rd Page) -->
+    <!-- Page 2: Bride & Groom Families -->
     <div class='slide-page' id='page2'>
       <div class='glass-card'>
         <div class='intro-subtitle'>Engagement of</div>
@@ -428,26 +382,40 @@ if (starField) {
   }
 }
 
-let isPlaying = false;
+const audio = document.getElementById('bgMusic');
 
-function togglePlay() {
-  const iframe = document.getElementById('musicPlayer');
-  const btn = document.getElementById('musicBtn');
-
-  if (!isPlaying) {
-    // Load/Activate the Spotify track embed with autoplay instructions
-    iframe.src = 'https://open.spotify.com/embed/track/7eQl3Yqv35ioqUfveKHitE?autoplay=1';
-    btn.innerHTML = '<span>⏸ Pause Music</span>';
-    btn.classList.add('playing');
-    isPlaying = true;
-  } else {
-    // Stop player
-    iframe.src = 'about:blank';
-    btn.innerHTML = '<span>🎵 Play Music</span>';
-    btn.classList.remove('playing');
-    isPlaying = false;
+// Invisible seamless play on user's first page gesture/interaction
+function initiateAutoplay() {
+  if (audio.paused) {
+    audio.play().then(() => {
+      cleanupInteractionListeners();
+    }).catch(err => {
+      console.log('Interaction pending:', err);
+    });
   }
 }
+
+function cleanupInteractionListeners() {
+  document.removeEventListener('touchstart', initiateAutoplay);
+  document.removeEventListener('click', initiateAutoplay);
+  document.removeEventListener('scroll', initiateAutoplay);
+  const scrollContainer = document.getElementById('mainScroll');
+  if (scrollContainer) {
+    scrollContainer.removeEventListener('touchmove', initiateAutoplay);
+  }
+}
+
+// Listen for any mobile or browser gesture to trigger audio
+document.addEventListener('touchstart', initiateAutoplay, {passive: true});
+document.addEventListener('click', initiateAutoplay);
+document.addEventListener('scroll', initiateAutoplay);
+
+window.addEventListener('DOMContentLoaded', () => {
+  const scrollContainer = document.getElementById('mainScroll');
+  if (scrollContainer) {
+    scrollContainer.addEventListener('touchmove', initiateAutoplay, {passive: true});
+  }
+});
 </script>
 
 </body>
