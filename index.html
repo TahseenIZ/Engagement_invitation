@@ -241,6 +241,36 @@ body {
   color: #ffffff;
 }
 
+/* Small music control below the venue information card */
+.music-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 7px 12px;
+  border: 1px solid rgba(144, 205, 244, 0.45);
+  border-radius: 22px;
+  background: rgba(9, 26, 46, 0.82);
+  color: #d9efff;
+  font: 600 10px 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  -webkit-tap-highlight-color: transparent;
+}
+.music-button span:first-child {
+  font-size: 15px;
+  line-height: 1;
+}
+.music-button:active {
+  transform: scale(0.97);
+}
+.music-button.is-playing {
+  background: rgba(144, 205, 244, 0.16);
+  border-color: #90cdf4;
+}
+
 /* Scroll indicator positioned immediately below the info box */
 .scroll-indicator {
   margin-top: 15px;
@@ -276,8 +306,9 @@ body {
 </head>
 <body>
 
-<audio id='bgMusic' loop preload='auto'>
-  <source src='' type='audio/mp3'>
+<audio id='bgMusic' loop preload='metadata'>
+  <source src='./song.mp3' type='audio/mpeg'>
+  Your browser does not support audio playback.
 </audio>
 
 <div class='phone-frame'>
@@ -361,6 +392,10 @@ body {
           <div style='font-size: 9px; margin-top: 4px; font-style: italic; color: #cbd5e0;'>With Best Compliments From ZERDI's Family</div>
         </div>
       </div>
+      <button id='musicButton' class='music-button' type='button' aria-label='Play invitation music' aria-pressed='false'>
+        <span id='musicIcon' aria-hidden='true'>♫</span>
+        <span id='musicLabel'>Play music</span>
+      </button>
       <div class='scroll-indicator'>↑ Thank you</div>
     </div>
   </div>
@@ -383,39 +418,42 @@ if (starField) {
 }
 
 const audio = document.getElementById('bgMusic');
+const musicButton = document.getElementById('musicButton');
+const musicIcon = document.getElementById('musicIcon');
+const musicLabel = document.getElementById('musicLabel');
 
-// Invisible seamless play on user's first page gesture/interaction
-function initiateAutoplay() {
-  if (audio.paused) {
-    audio.play().then(() => {
-      cleanupInteractionListeners();
-    }).catch(err => {
-      console.log('Interaction pending:', err);
-    });
-  }
+if (musicButton && audio) {
+  musicButton.addEventListener('click', async () => {
+    if (audio.paused) {
+      try {
+        await audio.play();
+        musicButton.classList.add('is-playing');
+        musicButton.setAttribute('aria-pressed', 'true');
+        musicButton.setAttribute('aria-label', 'Pause invitation music');
+        musicIcon.textContent = 'Ⅱ';
+        musicLabel.textContent = 'Pause music';
+      } catch (error) {
+        console.error('Audio playback failed:', error);
+        musicLabel.textContent = 'Tap to retry';
+      }
+    } else {
+      audio.pause();
+      musicButton.classList.remove('is-playing');
+      musicButton.setAttribute('aria-pressed', 'false');
+      musicButton.setAttribute('aria-label', 'Play invitation music');
+      musicIcon.textContent = '♫';
+      musicLabel.textContent = 'Play music';
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    musicButton.classList.remove('is-playing');
+    musicButton.setAttribute('aria-pressed', 'false');
+    musicButton.setAttribute('aria-label', 'Play invitation music');
+    musicIcon.textContent = '♫';
+    musicLabel.textContent = 'Play music';
+  });
 }
-
-function cleanupInteractionListeners() {
-  document.removeEventListener('touchstart', initiateAutoplay);
-  document.removeEventListener('click', initiateAutoplay);
-  document.removeEventListener('scroll', initiateAutoplay);
-  const scrollContainer = document.getElementById('mainScroll');
-  if (scrollContainer) {
-    scrollContainer.removeEventListener('touchmove', initiateAutoplay);
-  }
-}
-
-// Listen for any mobile or browser gesture to trigger audio
-document.addEventListener('touchstart', initiateAutoplay, {passive: true});
-document.addEventListener('click', initiateAutoplay);
-document.addEventListener('scroll', initiateAutoplay);
-
-window.addEventListener('DOMContentLoaded', () => {
-  const scrollContainer = document.getElementById('mainScroll');
-  if (scrollContainer) {
-    scrollContainer.addEventListener('touchmove', initiateAutoplay, {passive: true});
-  }
-});
 </script>
 
 </body>
