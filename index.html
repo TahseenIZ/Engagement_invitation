@@ -13,7 +13,7 @@
 <meta property='og:image:height' content='315'>
 <meta property='og:type' content='website'>
 
-<title>Tahseen & Pervez | Celestial Engagement Invitation</title>
+<title>Tahseen & Pervez | </title>
 <link href='https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap' rel='stylesheet'>
 
 <style>
@@ -82,11 +82,15 @@ body {
 }
 
 /* Full-Screen Vertical Scroll Snap container */
-.scroll-container { 
+.scroll-container {
   position: relative;
   width: 100%;
   height: 100%;
   overflow-y: scroll;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .65s ease, visibility .65s ease;
   scroll-snap-type: y mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -290,6 +294,250 @@ body {
   60% { transform: translateY(-3px); }
 }
 
+
+/* Royal navy and ice-blue envelope opening experience */
+.envelope-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  overflow: hidden;
+  text-align: center;
+  color: #eaf6ff;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(42, 91, 132, .42) 0%, rgba(7, 22, 41, .96) 52%, #020814 100%);
+  transition: opacity .85s ease, visibility .85s ease;
+}
+.envelope-intro::before,
+.envelope-intro::after {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(160, 211, 246, .22);
+  pointer-events: none;
+}
+.envelope-intro::after {
+  inset: 19px;
+  border-color: rgba(160, 211, 246, .10);
+}
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 22%, #c8eaff 99%, transparent),
+    radial-gradient(1px 1px at 22% 72%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 88% 78%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 68% 12%, #c8eaff 99%, transparent),
+    radial-gradient(1px 1px at 38% 86%, #fff 99%, transparent);
+}
+.envelope-kicker {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 30px;
+  color: #a9d9f7;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.envelope-stage {
+  position: relative;
+  z-index: 1;
+  width: min(270px, 82vw);
+  height: 190px;
+  display: grid;
+  place-items: center;
+  perspective: 1000px;
+}
+.envelope-glow {
+  position: absolute;
+  width: 245px;
+  height: 145px;
+  border-radius: 50%;
+  background: rgba(112, 190, 239, .20);
+  filter: blur(28px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.royal-envelope {
+  position: relative;
+  width: min(250px, 76vw);
+  height: 158px;
+  padding: 0;
+  border: 1px solid rgba(189, 226, 250, .75);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #244c70, #0b2340 55%, #07182e);
+  box-shadow: 0 18px 42px rgba(0,0,0,.55), inset 0 0 24px rgba(168, 216, 247, .12), 0 0 25px rgba(111, 188, 239, .15);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+.royal-envelope::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(190, 226, 249, .28);
+  pointer-events: none;
+}
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(145deg, transparent 49.5%, rgba(117, 174, 211, .40) 50%, transparent 50.7%),
+              linear-gradient(215deg, transparent 49.5%, rgba(117, 174, 211, .32) 50%, transparent 50.7%),
+              linear-gradient(0deg, #0a2039 0%, #173b5d 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 4px 4px;
+}
+.envelope-flap {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #47789d, #153a5d 68%, #0c2948);
+  clip-path: polygon(0 0, 100% 0, 50% 57%);
+  transform-origin: top center;
+  transition: transform .95s cubic-bezier(.2,.75,.2,1), z-index .1s .45s;
+  backface-visibility: hidden;
+}
+.envelope-letter {
+  position: absolute;
+  z-index: 2;
+  left: 9%;
+  top: 10px;
+  width: 82%;
+  height: 132px;
+  padding: 15px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #173653;
+  background: linear-gradient(145deg, #f5fbff, #c9e4f6);
+  border: 1px solid #9ec8e4;
+  box-shadow: 0 2px 9px rgba(0,0,0,.2);
+  transition: transform 1s .25s cubic-bezier(.2,.75,.2,1);
+}
+.letter-arabic { font-family: 'Times New Roman', serif; font-size: 13px; color: #315f82; }
+.letter-small { font-size: 7px; letter-spacing: 2px; }
+.letter-names { font-family: 'Great Vibes', cursive; font-size: 25px; color: #102d4b; }
+.letter-names i { font-size: 17px; color: #5b8eaf; }
+.wax-seal {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 52%;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 2px solid #b8dff7;
+  border-radius: 50%;
+  color: #e8f6ff;
+  background: radial-gradient(circle at 35% 28%, #6e9fbe, #173d60 72%);
+  box-shadow: 0 3px 9px rgba(0,0,0,.35), inset 0 0 0 3px rgba(214,239,255,.12);
+  font: 700 10px Georgia, serif;
+  transform: translate(-50%, -50%);
+  transition: opacity .35s ease, transform .45s ease;
+}
+.wax-seal span { font-size: 8px; }
+.envelope-names {
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #f3f9ff;
+  text-shadow: 0 0 14px rgba(144,205,244,.4);
+}
+.envelope-names span { color: #90cdf4; font-size: 25px; }
+.envelope-event {
+  position: relative;
+  z-index: 1;
+  margin-top: 2px;
+  color: #a9d9f7;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.envelope-instruction {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px;
+  color: #e5f4ff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  animation: invitationPulse 2s ease-in-out infinite;
+}
+.tap-ring {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(165,218,250,.7);
+  border-radius: 50%;
+  color: #a9d9f7;
+}
+.envelope-date {
+  position: relative;
+  z-index: 1;
+  margin-top: 23px;
+  color: rgba(201,229,247,.68);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+@keyframes invitationPulse {
+  0%, 100% { opacity: .7; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+/* Envelope opens on the same tap that starts the audio. */
+.envelope-intro.opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+.envelope-intro.opening .envelope-letter {
+  transform: translateY(-105px);
+}
+.envelope-intro.opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.55);
+}
+.envelope-intro.opening .envelope-glow {
+  opacity: .65;
+  transform: scale(1.3);
+}
+.envelope-intro.dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.scroll-container.invitation-revealed {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.royal-envelope:focus-visible {
+  outline: 2px solid #d8efff;
+  outline-offset: 6px;
+}
+
 /* MOBILE FULL-SCREEN CONFIGURATION */
 @media (max-width: 450px) { 
   body {
@@ -316,6 +564,29 @@ body {
   <div class='stars' id='starField'></div>
   <div class='moon'></div>
 
+  <!-- First-screen royal envelope. The same tap opens the invitation and starts its music. -->
+  <div class='envelope-intro' id='envelopeIntro'>
+    <div class='intro-stars' aria-hidden='true'></div>
+    <div class='envelope-kicker'>A special invitation for you</div>
+    <div class='envelope-stage'>
+      <div class='envelope-glow'></div>
+      <button class='royal-envelope' id='openEnvelope' type='button' aria-label='Open Tahseen and Pervez engagement invitation and play music'>
+        <span class='envelope-letter'>
+          <span class='letter-arabic'>بِسْمِ اللَّهِ</span>
+          <span class='letter-small'>YOU ARE INVITED</span>
+          <span class='letter-names'>Tahseen <i>&amp;</i> Pervez</span>
+        </span>
+        <span class='envelope-pocket'></span>
+        <span class='envelope-flap'></span>
+        <span class='wax-seal' aria-hidden='true'>T<span>&amp;</span>P</span>
+      </button>
+    </div>
+    <div class='envelope-names'>Tahseen <span>&amp;</span> Pervez</div>
+    <div class='envelope-event'></div>
+    <div class='envelope-instruction'><span class='tap-ring'>✦</span> Tap the envelope to open</div>
+    <div class='envelope-date'></div>
+  </div>
+
   <div class='scroll-container' id='mainScroll'>
     <!-- Page 0: Bismillah & Intro -->
     <div class='slide-page' id='page0'>
@@ -331,10 +602,6 @@ body {
           "And among His signs is that He created for you in pairs, that you may dwell in tranquility..."
           <br><strong style='font-size: 9px; opacity: 0.8;'>— Surah Ar-Rum [30:21]</strong>
         </div>
-      </div>
-      <div class='music-hint' aria-label='Tap anywhere to start the invitation music'>
-        <span class='music-hint-icon' aria-hidden='true'>♫</span>
-        <span>Tap anywhere to play music</span>
       </div>
       <div class='scroll-indicator'>↓ Swipe Up </div>
     </div>
@@ -418,31 +685,37 @@ if (starField) {
 }
 
 const audio = document.getElementById('bgMusic');
+const envelopeIntro = document.getElementById('envelopeIntro');
+const openEnvelope = document.getElementById('openEnvelope');
 
-// Mobile browsers block audible autoplay on page load. Start the recording
-// on the guest's first tap, click, or key press anywhere in the invitation.
-if (audio) {
-  let musicStarted = false;
+// The envelope tap is the guest's direct interaction: start the recording
+// immediately, then play the envelope-opening animation and reveal the invite.
+if (openEnvelope && envelopeIntro) {
+  let invitationOpened = false;
 
-  const startInvitationMusic = async () => {
-    if (musicStarted) return;
+  openEnvelope.addEventListener('click', () => {
+    if (invitationOpened) return;
+    invitationOpened = true;
 
-    try {
-      await audio.play();
-      musicStarted = true;
-      document.removeEventListener('pointerdown', startInvitationMusic, true);
-      document.removeEventListener('touchstart', startInvitationMusic, true);
-      document.removeEventListener('keydown', startInvitationMusic, true);
-    } catch (error) {
-      // If the browser does not allow playback yet, keep listening for
-      // the guest's next interaction and try again.
-      console.info('Music will start after another interaction.', error);
+    // Call play directly inside the click handler to satisfy mobile autoplay rules.
+    if (audio) {
+      audio.play().catch((error) => {
+        console.info('The browser could not start the invitation recording yet.', error);
+      });
     }
-  };
 
-  document.addEventListener('pointerdown', startInvitationMusic, true);
-  document.addEventListener('touchstart', startInvitationMusic, { capture: true, passive: true });
-  document.addEventListener('keydown', startInvitationMusic, true);
+    envelopeIntro.classList.add('opening');
+    openEnvelope.disabled = true;
+
+    window.setTimeout(() => {
+      const mainScroll = document.getElementById('mainScroll');
+      if (mainScroll) {
+        mainScroll.scrollTop = 0;
+        mainScroll.classList.add('invitation-revealed');
+      }
+      envelopeIntro.classList.add('dismissed');
+    }, 1450);
+  });
 }
 </script>
 
