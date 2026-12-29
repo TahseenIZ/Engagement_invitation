@@ -241,36 +241,6 @@ body {
   color: #ffffff;
 }
 
-/* Small music control below the venue information card */
-.music-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin-top: 10px;
-  padding: 7px 12px;
-  border: 1px solid rgba(144, 205, 244, 0.45);
-  border-radius: 22px;
-  background: rgba(9, 26, 46, 0.82);
-  color: #d9efff;
-  font: 600 10px 'Playfair Display', Georgia, serif;
-  letter-spacing: 0.4px;
-  cursor: pointer;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
-  -webkit-tap-highlight-color: transparent;
-}
-.music-button span:first-child {
-  font-size: 15px;
-  line-height: 1;
-}
-.music-button:active {
-  transform: scale(0.97);
-}
-.music-button.is-playing {
-  background: rgba(144, 205, 244, 0.16);
-  border-color: #90cdf4;
-}
-
 /* Scroll indicator positioned immediately below the info box */
 .scroll-indicator {
   margin-top: 15px;
@@ -392,10 +362,6 @@ body {
           <div style='font-size: 9px; margin-top: 4px; font-style: italic; color: #cbd5e0;'>With Best Compliments From ZERDI's Family</div>
         </div>
       </div>
-      <button id='musicButton' class='music-button' type='button' aria-label='Play invitation music' aria-pressed='false'>
-        <span id='musicIcon' aria-hidden='true'>♫</span>
-        <span id='musicLabel'>Play music</span>
-      </button>
       <div class='scroll-indicator'>↑ Thank you</div>
     </div>
   </div>
@@ -418,41 +384,31 @@ if (starField) {
 }
 
 const audio = document.getElementById('bgMusic');
-const musicButton = document.getElementById('musicButton');
-const musicIcon = document.getElementById('musicIcon');
-const musicLabel = document.getElementById('musicLabel');
 
-if (musicButton && audio) {
-  musicButton.addEventListener('click', async () => {
-    if (audio.paused) {
-      try {
-        await audio.play();
-        musicButton.classList.add('is-playing');
-        musicButton.setAttribute('aria-pressed', 'true');
-        musicButton.setAttribute('aria-label', 'Pause invitation music');
-        musicIcon.textContent = 'Ⅱ';
-        musicLabel.textContent = 'Pause music';
-      } catch (error) {
-        console.error('Audio playback failed:', error);
-        musicLabel.textContent = 'Tap to retry';
-      }
-    } else {
-      audio.pause();
-      musicButton.classList.remove('is-playing');
-      musicButton.setAttribute('aria-pressed', 'false');
-      musicButton.setAttribute('aria-label', 'Play invitation music');
-      musicIcon.textContent = '♫';
-      musicLabel.textContent = 'Play music';
+// Mobile browsers block audible autoplay on page load. Start the recording
+// on the guest's first tap, click, or key press anywhere in the invitation.
+if (audio) {
+  let musicStarted = false;
+
+  const startInvitationMusic = async () => {
+    if (musicStarted) return;
+
+    try {
+      await audio.play();
+      musicStarted = true;
+      document.removeEventListener('pointerdown', startInvitationMusic, true);
+      document.removeEventListener('touchstart', startInvitationMusic, true);
+      document.removeEventListener('keydown', startInvitationMusic, true);
+    } catch (error) {
+      // If the browser does not allow playback yet, keep listening for
+      // the guest's next interaction and try again.
+      console.info('Music will start after another interaction.', error);
     }
-  });
+  };
 
-  audio.addEventListener('ended', () => {
-    musicButton.classList.remove('is-playing');
-    musicButton.setAttribute('aria-pressed', 'false');
-    musicButton.setAttribute('aria-label', 'Play invitation music');
-    musicIcon.textContent = '♫';
-    musicLabel.textContent = 'Play music';
-  });
+  document.addEventListener('pointerdown', startInvitationMusic, true);
+  document.addEventListener('touchstart', startInvitationMusic, { capture: true, passive: true });
+  document.addEventListener('keydown', startInvitationMusic, true);
 }
 </script>
 
